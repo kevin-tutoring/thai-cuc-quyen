@@ -1,0 +1,368 @@
+/* ===== General body ===== */
+html {
+    scroll-behavior: smooth; /* smooth scrolling for anchor links */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #fff;
+}
+
+/* ===== Page titles ===== */
+h1 {
+    text-align: center;
+    margin-top: 20px;
+    text-shadow: 2px 2px 4px #000;
+}
+
+/* ===== Table styling for index page ===== */
+table {
+    width: 90%;
+    margin: 50px auto;
+    border-collapse: collapse;
+    text-align: center;
+    background-color: rgba(0,0,0,0.6);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 20px;
+    border: 1px solid #fff;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+/* Hover effects for table cells */
+td:hover, th:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+/* Links inside table cells */
+a {
+    color: #fff;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px; /* space between icon and text */
+}
+
+/* Hover for links */
+a:hover {
+    text-decoration: underline;
+    color: #ffd700;
+}
+
+/* Icons inside table cells */
+td img.icon {
+    width: 24px;
+    height: 24px;
+}
+
+/* ===== Polished Yin-Yang background with category highlights ===== */
+body.index {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* Create a fixed square container for the Yin-Yang circle */
+body.index::before {
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 90vmin;           /* square relative to viewport */
+    height: 90vmin;
+    transform: translate(-50%, -50%);
+    background: url('images/ying-yang.jpg') no-repeat center center;
+    background-size: contain; /* keep entire circle visible */
+    z-index: -2;              /* behind all content */
+}
+
+/* Layer radial gradients for category colors */
+body.index::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at top left, rgba(74,144,226,0.1), transparent 70%),   /* Blue */
+        radial-gradient(circle at top right, rgba(255,215,0,0.1), transparent 70%),   /* Yellow */
+        radial-gradient(circle at bottom left, rgba(233,78,119,0.1), transparent 70%),/* Red */
+        radial-gradient(circle at bottom right, rgba(60,179,113,0.1), transparent 70%); /* Green */
+    z-index: -1; /* between circle and content */
+    pointer-events: none; /* allow clicks through overlay */
+}
+
+/* Optional subtle animation for the gradient highlights */
+@keyframes floatColors {
+    0% { background-position: top left, top right, bottom left, bottom right; }
+    50% { background-position: 10% 0%, 90% 0%, 10% 100%, 90% 100%; }
+    100% { background-position: top left, top right, bottom left, bottom right; }
+}
+
+body.index::after {
+    animation: floatColors 30s infinite alternate;
+}
+
+/* ===== Lists inside table cells ===== */
+td ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin: 0;
+}
+
+td ul.no-bullets {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+td ul li {
+    margin: 5px 0;
+}
+
+td ul li a {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* icon spacing */
+    transition: transform 0.2s, color 0.2s;
+}
+
+td ul li a:hover {
+    transform: scale(1.05);
+    color: #ffd700;
+    text-decoration: underline;
+}
+
+/* ===== Back button ===== */
+a.back {
+    display: block;
+    text-align: center;
+    margin: 20px auto;
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+}
+
+a.back:hover {
+    color: #007BFF;
+}
+
+/* ===== Section styling for subpages ===== */
+section {
+    max-width: 800px;          /* limits width on large screens */
+    width: 90%;                /* responsive scaling */
+    margin: 40px auto;         /* centers section with vertical spacing */
+    padding: 20px;             /* internal spacing */
+    border-radius: 12px;       /* rounded corners */
+    background-color: rgba(255,255,255,0.95); /* slight background */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);   /* shadow for depth */
+    color: #000;               /* text color */
+}
+
+section h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+}
+
+section video {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 20px auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+section video:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+/* ===== Responsive table and card-style layout ===== */
+@media (max-width: 768px) {
+    /* Table becomes stacked blocks */
+    table, thead, tbody, th, td, tr {
+        display: block;
+        width: 100%;
+    }
+
+    thead tr {
+        display: none; /* hide headers */
+    }
+
+    td {
+        margin-bottom: 20px;
+        border: none;
+        background: none;
+        padding: 0;
+    }
+
+    /* Each list becomes vertical flex */
+    td[data-label] ul {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        padding-left: 0;
+        margin: 0;
+    }
+
+    td[data-label] ul li {
+        margin: 0;
+    }
+
+    /* Card-style for each item */
+    td[data-label] ul li a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 15px;
+        border-radius: 12px;
+        background-color: rgba(0, 0, 0, 0.6);
+        color: #fff;
+        text-decoration: none;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+    }
+
+    td[data-label] ul li a:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        background-color: rgba(255, 215, 0, 0.2);
+        color: #ffd700;
+    }
+
+    td[data-label] ul li a:active {
+        transform: scale(0.98);
+    }
+
+    td[data-label] ul li img.icon {
+        width: 28px;
+        height: 28px;
+    }
+
+    /* Show category label above the list */
+    td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        display: block;
+        margin-bottom: 10px;
+        font-size: 20px;
+        color: #fff;
+        text-shadow: 1px 1px 3px #000;
+    }
+
+    /* Mobile adjustments for section containers */
+    section {
+        width: 95%;
+        padding: 15px;
+        margin: 20px auto;
+    }
+
+    section h2 {
+        font-size: 18px;
+        justify-content: flex-start;
+    }
+
+    section video {
+        margin-top: 10px;
+    }
+
+    a.back {
+        font-size: 16px;
+    }
+}
+
+/* ===== Category-specific hover colors for index page cards ===== */
+td[data-label="Các Động Tác Cơ Bản"] ul li a:hover {
+    background-color: rgba(74,144,226,0.2);
+    color: #4A90E2;
+}
+
+td[data-label="Thái Cực Quyền Dương Gia"] ul li a:hover {
+    background-color: rgba(255,215,0,0.2);
+    color: #FFD700;
+}
+
+td[data-label="Thái Cực Quyền Trần Gia"] ul li a:hover {
+    background-color: rgba(233,78,119,0.2);
+    color: #E94E77;
+}
+
+td[data-label="Thái Cực Quyền Chiến Đấu"] ul li a:hover {
+    background-color: rgba(60,179,113,0.2);
+    color: #3CB371;
+}
+
+/* ===== Section headings with subtle gradient background ===== */
+section h2 {
+    padding: 5px 10px;
+    border-radius: 8px;
+    color: #fff;
+}
+
+/* Gradient backgrounds per section */
+#duong-gia-8-the h2 {
+    background: linear-gradient(90deg, rgba(255,215,0,0.7), rgba(255,255,0,0.5));
+}
+
+#duong-gia-24-the h2 {
+    background: linear-gradient(90deg, rgba(255,223,0,0.7), rgba(255,239,0,0.5));
+}
+
+#duong-gia-quat h2 {
+    background: linear-gradient(90deg, rgba(255,215,0,0.6), rgba(255,240,0,0.4));
+}
+
+/* Similarly for tran-gia and chien-dau sections */
+#tran-gia-1 h2, #tran-gia-2 h2, #tran-gia-3 h2 {
+    background: linear-gradient(90deg, rgba(233,78,119,0.7), rgba(244,100,140,0.5));
+}
+
+#chien-dau-1 h2, #chien-dau-2 h2, #chien-dau-3 h2 {
+    background: linear-gradient(90deg, rgba(60,179,113,0.7), rgba(80,200,130,0.5));
+}
+
+/* Optional: Add subtle gradient to entire section background */
+section {
+    background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(245,245,245,0.95));
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin: 20px auto;   /* Adds space between videos */
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 12px;
+}
+
+.section-title {
+  color: #333;
+}
